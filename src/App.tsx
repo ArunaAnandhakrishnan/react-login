@@ -1,26 +1,47 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Login from "./components/Login";
+import Menu from "./components/Menu";
+import ProductList from "./components/ProductList";
+import UserList from "./components/UserList";
+import { Button, AppBar, Toolbar } from "@material-ui/core";
 
-function App() {
+const App: React.FC = () => {
+  const [username, setUsername] = useState<string | null>(null);
+  const [activeMenu, setActiveMenu] = useState<"Products" | "Users">("Products");
+
+  const handleLogin = (user: string) => {
+    setUsername(user);
+  };
+
+  const handleLogout = () => {
+    setUsername(null);
+  };
+
+  if (!username) {
+    return <Login onLogin={handleLogin} />;
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <AppBar position="static">
+        <Toolbar>
+          <Button style={{ marginLeft: "auto" }} color="inherit" onClick={handleLogout}>
+            Logout
+          </Button>
+        </Toolbar>
+      </AppBar>
+
+      <div style={{ display: "flex", height: "calc(100vh - 64px)" }}>
+        <div style={{ width: 200, borderRight: "1px solid #ccc" }}>
+         <Menu active={activeMenu} onChange={setActiveMenu} />
+        </div>
+
+        <div style={{ flex: 1, padding: 20 }}>
+          {activeMenu === "Products" ? <ProductList /> : <UserList />}
+        </div>
+      </div>
     </div>
   );
-}
+};
 
 export default App;
