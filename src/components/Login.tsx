@@ -1,16 +1,16 @@
-import React, { useState } from "react";
-import { Button, TextField, Paper, Typography } from "@material-ui/core";
+import { Paper, Typography, TextField, Button } from "@mui/material";
+import React, { JSX, useState } from "react";
 
 interface LoginProps {
   onLogin: (username: string) => void;
 }
 
-const Login: React.FC<LoginProps> = ({ onLogin }) => {
+const Login = ({ onLogin }: LoginProps): JSX.Element => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
 
     // Hardcoded credentials

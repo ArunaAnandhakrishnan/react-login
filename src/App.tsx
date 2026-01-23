@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React, { JSX, useState } from "react";
 import Login from "./components/Login";
 import Menu from "./components/Menu";
 import ProductList from "./components/ProductList";
 import UserList from "./components/UserList";
-import { Button, AppBar, Toolbar } from "@material-ui/core";
+import { AppBar, Toolbar, Button } from "@mui/material";
 
-const App: React.FC = () => {
+const App = (): JSX.Element => {
   const [username, setUsername] = useState<string | null>(null);
   const [activeMenu, setActiveMenu] = useState<"Products" | "Users">("Products");
 

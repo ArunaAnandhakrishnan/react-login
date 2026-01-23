@@ -1,5 +1,10 @@
 import React from "react";
-import { List, ListItem, ListItemText } from "@material-ui/core";
+import {
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+} from "@mui/material";
 
 const menuItems: Array<"Products" | "Users"> = ["Products", "Users"];
 
@@ -12,13 +17,13 @@ const Menu: React.FC<MenuProps> = ({ active, onChange }) => {
   return (
     <List>
       {menuItems.map((item) => (
-        <ListItem
-          key={item}
-          button
-          selected={active === item}
-          onClick={() => onChange(item)}
-        >
-          <ListItemText primary={item} />
+        <ListItem key={item} disablePadding>
+          <ListItemButton
+            selected={active === item}
+            onClick={() => onChange(item)}
+          >
+            <ListItemText primary={item} />
+          </ListItemButton>
         </ListItem>
       ))}
     </List>

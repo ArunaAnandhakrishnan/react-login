@@ -6,14 +6,13 @@ import {
   Paper,
   Table,
   TableHead,
-  TableBody,
   TableRow,
   TableCell,
+  TableBody,
   Button,
   Typography,
-  withStyles,
-  createStyles,
-} from "@material-ui/core";
+  Box,
+} from "@mui/material";
 
 interface State {
   users: User[];
@@ -21,26 +20,7 @@ interface State {
   currentPage: number;
 }
 
-const styles = () =>
-  createStyles({
-    searchBox: {
-      marginBottom: 20,
-      width: "100%",
-    },
-    tableWrapper: {
-      overflowX: "auto", // ✅ correctly typed
-      marginBottom: 20,
-    },
-    pagination: {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      marginTop: 20,
-      gap: 10,
-    },
-  });
-
-class UserList extends Component<any, State> {
+class UserList extends Component<{}, State> {
   itemsPerPage = 5;
 
   state: State = {
@@ -55,9 +35,7 @@ class UserList extends Component<any, State> {
 
   fetchUsers = async () => {
     try {
-      const res = await axios.get<User[]>(
-        "https://fakestoreapi.com/users"
-      );
+      const res = await axios.get<User[]>("https://fakestoreapi.com/users");
       this.setState({ users: res.data });
     } catch (err) {
       console.error("Error fetching users:", err);
@@ -82,24 +60,24 @@ class UserList extends Component<any, State> {
   }
 
   render() {
-    const { classes } = this.props;
     const { search, currentPage } = this.state;
-
     const filteredUsers = this.getFilteredUsers();
     const start = (currentPage - 1) * this.itemsPerPage;
     const paginated = filteredUsers.slice(start, start + this.itemsPerPage);
     const totalPages = Math.ceil(filteredUsers.length / this.itemsPerPage);
 
     return (
-      <div>
+      <Box>
+        {/* Search */}
         <TextField
-          className={classes.searchBox}
           label="Search user..."
           value={search}
           onChange={this.handleSearch}
+          sx={{ mb: 2, width: "100%" }}
         />
 
-        <Paper className={classes.tableWrapper}>
+        {/* Table */}
+        <Paper sx={{ overflowX: "auto", mb: 2 }}>
           <Table>
             <TableHead>
               <TableRow>
@@ -122,7 +100,16 @@ class UserList extends Component<any, State> {
           </Table>
         </Paper>
 
-        <div className={classes.pagination}>
+        {/* Pagination */}
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 2,
+            mt: 2,
+          }}
+        >
           <Button
             disabled={currentPage === 1}
             onClick={() =>
@@ -144,13 +131,14 @@ class UserList extends Component<any, State> {
           >
             Next
           </Button>
-        </div>
-      </div>
+        </Box>
+      </Box>
     );
   }
 }
 
-export default withStyles(styles)(UserList);
+export default UserList;
+
 
 
 // import React, { Component, ChangeEvent } from "react";
