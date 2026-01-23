@@ -1,4 +1,4 @@
-import React, { Component, ChangeEvent } from "react";
+import { Component, ChangeEvent } from "react";
 import axios from "axios";
 import { Product } from "../models/Product";
 import {

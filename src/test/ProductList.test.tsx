@@ -1,4 +1,3 @@
-import React from "react";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import ProductList from "../components/ProductList";
 import axios from "axios";

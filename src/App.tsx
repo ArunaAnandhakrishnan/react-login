@@ -1,4 +1,4 @@
-import React, { JSX, useState } from "react";
+import { JSX, useState } from "react";
 import Login from "./components/Login";
 import Menu from "./components/Menu";
 import ProductList from "./components/ProductList";

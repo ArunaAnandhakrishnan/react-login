@@ -1,5 +1,6 @@
 import { Paper, Typography, TextField, Button } from "@mui/material";
-import React, { JSX, useState } from "react";
+import { JSX, useState } from "react";
+import * as React from "react";
 
 interface LoginProps {
   onLogin: (username: string) => void;
